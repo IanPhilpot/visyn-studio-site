@@ -6,8 +6,10 @@
 // ── Swappable config ────────────────────────────────────────
 // Single source of truth for the booking flow. Every "Book a Growth
 // Call" and "Claim a Founding Spot" button on every page resolves to
-// this one value via the [data-book] attribute.
-const BOOKING_URL = "https://calendar.app.google/4ZqwkECFsBakrisj9";
+// this one value via the [data-book] attribute. It's the HubSpot group
+// scheduling page (Philip + Steve); after booking, HubSpot sends people
+// on to the intake form.
+const BOOKING_URL = "https://meetings.hubspot.com/philip-koberlein/discovery";
 
 // Boxed Joy Co. stat cards. Figures come from the store's own order export
 // for May-Aug 2026; see VISYN_STUDIO_SITE_SPEC.md for how they are derived.
