@@ -16,7 +16,7 @@ via GitHub Pages from `main` at the repo root. The `CNAME` file must stay.
 | `index.html` | `/` | yes | Homepage — the whole pitch |
 | `services.html` | `/services` | yes | What we handle, in more depth |
 | `contact.html` | `/contact` | yes | Booking + email |
-| `privacy.html` | `/privacy` | yes | Privacy policy: Google Analytics, Google Fonts, Google Calendar booking, GitHub Pages hosting. Linked from every footer. **Update it whenever a new third-party service is added to the site** |
+| `privacy.html` | `/privacy` | yes | Privacy policy: Google Analytics, Google Fonts, HubSpot booking and intake form, GitHub Pages hosting. Linked from every footer. **Update it whenever a new third-party service is added to the site** |
 | `about.html` | `/about` | **no** (`noindex, nofollow`) | Founder story. The only page where founder names appear |
 | `404.html` | — | no | Not-found |
 
@@ -30,7 +30,7 @@ All in `assets/js/site.js`, at the top of the file:
 
 | Constant | Current value | Notes |
 |---|---|---|
-| `BOOKING_URL` | `https://calendar.app.google/4ZqwkECFsBakrisj9` | Google Calendar appointment page. Every `[data-book]` element resolves to this. Single source of truth |
+| `BOOKING_URL` | `https://meetings.hubspot.com/philip-koberlein/discovery` | HubSpot group scheduling page (Philip + Steve; books only when both are free). After booking it redirects to the HubSpot intake form. Every `[data-book]` element resolves to this. Single source of truth |
 | `SHOW_BOXED_JOY_STATS` | `true` | Gates the Boxed Joy figures in `#results` |
 
 Add a booking CTA by putting `data-book` on the anchor — never hard-code the URL.
