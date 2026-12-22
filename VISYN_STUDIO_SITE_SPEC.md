@@ -24,6 +24,29 @@ Founder names and photos must never appear on the homepage.
 
 ---
 
+## 1b. Search, AI discoverability and analytics
+
+| File or tag | What it does | Keep it current when… |
+|---|---|---|
+| `robots.txt` | Allows every crawler, and names the AI search crawlers (OpenAI, Anthropic, Perplexity, Google, Apple) explicitly. Points to the sitemap | Never block a page here to hide it — crawlers then can't see its `noindex` tag. Use the robots meta tag instead |
+| `sitemap.xml` | Lists the indexed pages, with `lastmod` | A public page is added or its content changes. Leave out About, 404 and unlinked offer pages |
+| `llms.txt` | Plain-language summary for AI assistants ([llmstxt.org](https://llmstxt.org)): what Visyn does, who it's for, how pricing works, results, key pages | Positioning, pricing, services or results change |
+| `<link rel="canonical">` | On every indexed page, pointing at the clean URL (`/services`, not `/services.html`) | A page is added |
+| JSON-LD | `Organization` + `WebSite` on the homepage; `Service` with an offer catalog on Services | The description or service list changes |
+
+**Google Analytics 4** (`G-XNC56YQGF5`) loads first in every page's `<head>`.
+`site.js` adds two events: `book_call_click` (any `[data-book]` link, with the
+button text) and `email_click` (any `mailto:` link). Mark `book_call_click`
+as a key event in GA4. Bookings complete on HubSpot, so HubSpot holds the
+true booking count.
+
+**Google Search Console** should hold a property for `https://visyn.studio/`
+with `sitemap.xml` submitted. ChatGPT search draws on several sources, Bing
+among them, alongside OpenAI's own crawler (OAI-SearchBot, allowed in
+`robots.txt`), so import the property into **Bing Webmaster Tools** as well.
+
+---
+
 ## 2. Configuration constants
 
 All in `assets/js/site.js`, at the top of the file:
