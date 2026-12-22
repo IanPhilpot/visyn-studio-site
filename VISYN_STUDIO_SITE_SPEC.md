@@ -14,11 +14,20 @@ via GitHub Pages from `main` at the repo root. The `CNAME` file must stay.
 | File | Route | Indexed | Purpose |
 |---|---|---|---|
 | `index.html` | `/` | yes | Homepage — the whole pitch |
-| `services.html` | `/services` | yes | What we handle, in more depth |
+| `services.html` | `/services` | yes | What we handle, in more depth, and how you pay (`#pricing`) |
+| `case-studies/boxed-joy-co.html` | `/case-studies/boxed-joy-co` | yes | Full Boxed Joy Co. case study, ungated. The nav's **Results** link points here. One folder down, so it uses root-relative (`/assets/…`) paths |
 | `contact.html` | `/contact` | yes | Booking + email |
 | `privacy.html` | `/privacy` | yes | Privacy policy: Google Analytics, Google Fonts, HubSpot booking and intake form, GitHub Pages hosting. Linked from every footer. **Update it whenever a new third-party service is added to the site** |
 | `about.html` | `/about` | **no** (`noindex, nofollow`) | Founder story. The only page where founder names appear |
-| `404.html` | — | no | Not-found |
+| `founding-5.html` | `/founding-5` | **no** (`noindex`) | The Founding 5 offer. Off the homepage since Dec 22, 2026; not linked from any menu, the sitemap or `llms.txt`. Share the link directly with founder-led brands |
+| `404.html` | — | no | Not-found. Root-relative asset paths so it renders at nested URLs |
+
+Nav, on every page: How It Works · Results (case study) · Pricing (`/#pricing`) · Tools · About.
+
+**Pricing message.** Pay-for-performance stays the headline ("We get paid when
+you grow"), with retainers for established brands. Never write "no retainer"
+outside the Founding 5 page. No prices on the site: quotes follow the team's
+pricing framework.
 
 Founder names and photos must never appear on the homepage.
 
@@ -69,7 +78,7 @@ Add a booking CTA by putting `data-book` on the anchor — never hard-code the U
 | `--eggshell` | `#F5F2DE` | Main page background |
 | `--amethyst` | `#271442` | Hero, dark bands, footer; accent text on light sections |
 | `--moss` | `#4D891F` | Primary CTAs on light, stat numbers, step numbers, card headers |
-| `--lime-cream` | `#FFFE9B` | Founding 5 background; CTA buttons on amethyst sections; Results figures |
+| `--lime-cream` | `#FFFE9B` | Pricing and Founding 5 bands; CTA buttons on amethyst sections; Results figures |
 | `--carbon` | `#222222` | Body text on light sections |
 | `--near-white` | `#FCFCFC` | Body text on dark sections |
 
@@ -147,9 +156,9 @@ Homepage, in order:
 | The problem | Eggshell | Prose beside an illustrative chart (labelled “Illustration, not real data.”). The chart draws itself on first view; a two-button toggle switches lines |
 | The guide | Eggshell | “35+” in Moss, three promise chips. No founder names or photos |
 | How it works `#how-it-works` | Eggshell | Step numbers in Moss |
-| Results `#results` | Amethyst | Boxed Joy figures in Lime Cream, counting up once on screen |
+| Results `#results` | Amethyst | Boxed Joy figures in Lime Cream, counting up once on screen; ghost button to the full case study |
 | What we handle + Tools | Eggshell | Bento grid: TikTok Live & Shop (Lime Cream, broadcast rings), Ads (Amethyst), Email & SMS (Eggshell), Amazon (Near White), Tools `#tools` (Moss Deep). Icons on faceted prism badges |
-| Founding 5 `#founding-5` | Lime Cream | Amethyst headings, Carbon body; a ticket with five numbered seats and the Moss CTA |
+| Pricing `#pricing` | Lime Cream | Amethyst headings, Carbon body; two plan cards (Performance, Retainer) on Near White, and a ticket for the free Live Growth Audit with the Moss CTA. Replaced the Founding 5 band, which moved to `/founding-5` |
 | Why Visyn | Eggshell | Real `<table>`; the Visyn column is raised on a Lime Cream card with check marks |
 | Closing CTA `#closing-cta` | Amethyst | Near White; CTA Lime Cream |
 | Footer | Amethyst | Near White |
@@ -240,7 +249,22 @@ rounding artefact — a wave of smaller first-time orders pulled the average
 down while total revenue tripled. It was replaced with new customers rather
 than published as an increase.
 
+## 4c. Boxed Joy case study page — figures
+
+From Ian's deck *Boxed Joy Co. Case Study · Visyn Studio (v2)* (Dec 1, 2026).
+Headline figures compare monthly averages, **Jul–Oct 2026 vs Jan–Jun 2026**,
+from Shopify analytics (sales include shipping and tax). Channel figures carry
+their own periods and sources on the page (Klaviyo, Yotpo Loyalty). The page
+shows percentages and policy prices only — **no dollar revenue** without
+Kelly's sign-off.
+
+The homepage cards above use a different window (Jul+Aug vs May+Jun), and say
+so in their caption.
+
 ## 5. Open TODOs
 
-- **Founding 5 fee detail**: `<p class="fee-detail">` on the homepage is
+- **Founding 5 fee detail**: `<p class="fee-detail">` on `/founding-5` is
   intentionally empty, pending a pricing decision. Do not invent a percentage.
+- **Kelly's testimonial video**: embed it on the case study page where the
+  `TESTIMONIAL VIDEO` comment sits, from `youtube-nocookie.com`, and add
+  YouTube to `privacy.html` in the same change.
