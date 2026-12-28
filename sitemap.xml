@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Pages search engines should index. Leave out About (noindex by design),
-  the 404 page and any unlinked offer pages. Update <lastmod> when a page's
+  the 404 page and unlinked offer pages such as /founding-5. Update <lastmod> when a page's
   content changes, and add new public pages here.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -11,6 +11,10 @@
   </url>
   <url>
     <loc>https://visyn.studio/services</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://visyn.studio/case-studies/boxed-joy-co</loc>
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>

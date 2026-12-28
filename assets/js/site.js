@@ -1,11 +1,12 @@
 // =============================================================
 //  Visyn Studio — shared site script
-//  Powers Home, About, Services, Contact, 404.
+//  Powers every page: Home, Services, Contact, Privacy, About, 404,
+//  the case studies and the unlinked Founding 5 page.
 // =============================================================
 
 // ── Swappable config ────────────────────────────────────────
 // Single source of truth for the booking flow. Every "Book a Growth
-// Call" and "Claim a Founding Spot" button on every page resolves to
+// Call", "Get Your Free Audit" and "Claim a Founding Spot" button resolves to
 // this one value via the [data-book] attribute. It's the HubSpot group
 // scheduling page (Philip + Steve); after booking, HubSpot sends people
 // on to the intake form.

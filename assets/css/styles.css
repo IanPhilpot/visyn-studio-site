@@ -1064,6 +1064,63 @@ a { color: inherit; }
   100% { opacity: 1; scale: 1; box-shadow: 0 0 0 0 rgba(255, 255, 148, 0); }
 }
 
+/* Founding 5 as its own page (/founding-5): the band opens the page,
+   so its title is the h1. */
+.founding--page h1 { color: var(--amethyst); margin-bottom: var(--space-3); }
+
+/* -------------------------------------------------------------
+   12b. PRICING — Lime Cream band on the homepage (#pricing)
+   Reuses the Founding band and ticket. Two plan cards on the left,
+   the free audit ticket on the right. Amethyst headings, Carbon body.
+   ------------------------------------------------------------- */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.plan {
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--near-white);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 30px -24px rgba(39, 20, 66, 0.55);
+}
+.plan h3 { font-size: 1.5rem; color: var(--amethyst); margin-bottom: 0.4rem; }
+.founding .plan p { font-size: var(--text-sm); }
+
+.audit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--carbon);
+  font-size: var(--text-sm);
+}
+.audit-list li {
+  position: relative;
+  padding-left: 1.9rem;
+}
+.audit-list li + li { margin-top: 0.75rem; }
+/* A Moss tick drawn with two borders: decorative, not text. */
+.audit-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.35rem;
+  top: 0.3rem;
+  width: 0.45rem;
+  height: 0.85rem;
+  border-right: 3px solid var(--moss);
+  border-bottom: 3px solid var(--moss);
+  transform: rotate(45deg);
+}
+
+/* Results band → full case study link */
+.results-more { margin: var(--space-4) 0 0; }
+
+@media (max-width: 1040px) {
+  .plans { grid-template-columns: 1fr; }
+}
+
 /* -------------------------------------------------------------
    13. WHY VISYN — comparison table, Visyn column raised
    Still a real <table>. A Lime Cream card sits behind the Visyn
@@ -1309,6 +1366,228 @@ a { color: inherit; }
 .policy h2 { font-size: var(--text-xl); margin: var(--space-4) 0 var(--space-1); }
 .policy a { color: var(--amethyst); text-underline-offset: 3px; }
 .policy strong { font-weight: 600; }
+
+/* -------------------------------------------------------------
+   17c. CASE STUDY PAGES (/case-studies/…)
+   Results band reuses .stats on Amethyst; findings reuse
+   .handle-cards. Figures on Eggshell are Moss at ≥ 2.5rem, so they
+   stay in WCAG "large text" territory. No numbered markers: the
+   timeline is dated, not numbered.
+   ------------------------------------------------------------- */
+.cs-lede {
+  margin-top: var(--space-3);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  color: var(--amethyst);
+}
+.cs-source {
+  margin-top: var(--space-3);
+  font-size: 0.875rem;
+  color: var(--amethyst);
+}
+
+/* Four headline figures instead of three. */
+.stats--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stats--four .stat-number { font-size: clamp(2.75rem, 5.6vw, 4.5rem); }
+
+/* Monthly sales bar chart. --max is the tallest value; each bar's
+   height is its --v over --max. */
+.cs-chart {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-3);
+  background: var(--near-white);
+  border: 2px solid var(--amethyst-14);
+  border-radius: var(--radius);
+}
+.cs-chart-bars {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  grid-template-rows: 1fr;
+  align-items: end;
+  gap: clamp(4px, 1.4vw, 16px);
+  height: clamp(200px, 32vw, 300px);
+  margin: 2.25rem 0 2rem;
+  border-bottom: 2px solid var(--amethyst-70);
+}
+.cs-bar {
+  position: relative;
+  height: calc(var(--v) / var(--max) * 100%);
+  min-height: 3px;
+  background: rgba(39, 20, 66, 0.22);
+  border-radius: 6px 6px 0 0;
+}
+.cs-bar--with { background: var(--moss); }
+.cs-bar--partial {
+  background: repeating-linear-gradient(-45deg, var(--moss) 0 6px, rgba(77, 137, 31, 0.55) 6px 12px);
+}
+.cs-bar-value,
+.cs-bar-month {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: clamp(0.6875rem, 1.6vw, 0.9375rem);
+  line-height: 1.2;
+}
+.cs-bar-value {
+  bottom: calc(100% + 4px);
+  z-index: 2;              /* sits over the dashed "Visyn starts" rule */
+  padding: 0 2px;
+  background: var(--near-white);
+  font-weight: 700;
+  color: var(--carbon);
+}
+.cs-bar-month { top: calc(100% + 8px); font-weight: 600; color: var(--amethyst); }
+/* The 1x line: the January–June average. */
+.cs-chart-baseline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% / var(--max));
+  border-top: 2px dashed var(--amethyst-70);
+  z-index: 1;
+  pointer-events: none;
+}
+/* "Visyn starts" sits on the boundary between June and July
+   (6 of 11 columns), reading leftward over the short bars. */
+.cs-chart-start {
+  position: absolute;
+  top: -2.1rem;
+  bottom: 0;
+  left: calc(600% / 11);
+  padding-right: 0.5rem;
+  /* The dashed rule is the label box's right edge, on the boundary. */
+  border-right: 2px dashed var(--amethyst-70);
+  transform: translateX(-100%);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--amethyst);
+  white-space: nowrap;
+  text-align: right;
+  pointer-events: none;
+}
+.cs-chart-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.875rem;
+  color: var(--carbon);
+}
+.cs-key { display: inline-flex; align-items: center; gap: 0.5rem; }
+.cs-key-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: rgba(39, 20, 66, 0.22);
+}
+.cs-key-swatch--with { background: var(--moss); }
+.cs-key-swatch--line {
+  height: 0;
+  width: 22px;
+  border-radius: 0;
+  background: none;
+  border-top: 2px dashed var(--amethyst-70);
+}
+.cs-key-note { flex-basis: 100%; color: var(--amethyst); }
+
+/* Launch timeline: dates on a rule, left to right. */
+.cs-timeline {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  border-top: 3px solid var(--amethyst-14);
+}
+.cs-timeline li {
+  position: relative;
+  min-width: 0;
+  padding-top: var(--space-3);
+}
+.cs-timeline li::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--lime-cream);
+  border: 3px solid var(--amethyst);
+}
+.cs-timeline time {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  color: var(--amethyst);
+}
+.cs-timeline span { display: block; font-size: var(--text-sm); }
+
+/* Results by channel. */
+.cs-channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.cs-channel {
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--near-white);
+  border: 2px solid var(--amethyst-14);
+  border-radius: var(--radius);
+}
+.cs-channel h3 { color: var(--amethyst); }
+.cs-figure {
+  margin: var(--space-2) 0 0.25rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.75rem;  /* Moss on Eggshell: large text only */
+  line-height: 1;
+  color: var(--moss);
+  font-variant-numeric: tabular-nums;
+}
+.cs-figure-label { font-size: var(--text-sm); color: var(--carbon); }
+.cs-points {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2) 0 0 1.1rem;
+  border-top: 1px solid var(--amethyst-14);
+  font-size: var(--text-sm);
+}
+.cs-points li + li { margin-top: 0.4rem; }
+
+@media (max-width: 980px) {
+  .stats--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats--four .stat:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .stats--four .stat:nth-child(n + 3) { border-top: 1px solid var(--near-white-20); padding-bottom: var(--space-1); }
+  .cs-channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-4); }
+}
+@media (max-width: 620px) {
+  .stats--four { grid-template-columns: 1fr; }
+  .stats--four .stat { border-top: 0; }
+  .stats--four .stat + .stat { border-top: 1px solid var(--near-white-20); }
+  .cs-channels { grid-template-columns: 1fr; }
+  .cs-chart { padding: var(--space-2); }
+  .cs-chart-start { font-size: 0.75rem; }
+  /* Timeline turns vertical: the rule runs down the left. */
+  .cs-timeline {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-3);
+    border-top: 0;
+    border-left: 3px solid var(--amethyst-14);
+    padding-left: var(--space-3);
+  }
+  .cs-timeline li { padding-top: 0; }
+  .cs-timeline li::before { top: 0.35rem; left: calc(-1 * var(--space-3) - 10px); }
+}
 
 /* -------------------------------------------------------------
    18. RESPONSIVE

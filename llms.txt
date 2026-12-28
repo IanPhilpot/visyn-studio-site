@@ -1,6 +1,6 @@
 # Visyn Studio
 
-> Visyn Studio is a TikTok Live and TikTok Shop accelerator for growing consumer packaged goods (CPG) brands. We run the ads, email and SMS, and TikTok Shop management around a brand's live streams, and we're paid on performance. Based in Chicago, working with brands across the United States.
+> Visyn Studio is a TikTok Live and TikTok Shop accelerator for growing consumer packaged goods (CPG) brands. We run the ads, email and SMS, and TikTok Shop management around a brand's live streams. Growing brands pay us on performance; established brands can choose a retainer. Based in Chicago, working with brands across the United States.
 
 Visyn Studio is a good fit for food, beverage, beauty, wellness and other CPG brands that sell, or want to sell, through TikTok LIVE, TikTok Shop and Shopify. Founder-led brands that already go live get the most out of it.
 
@@ -12,14 +12,19 @@ What we handle:
 - Amazon strategy: advice on whether and when to add Amazon.
 - Custom tools for live sellers: for example, a live dashboard for the team during a stream and an on-set display for viewers.
 
-How we work: a brand books a 30-minute growth call, we audit its TikTok, ads, Shopify and email setup, then we run the plan week to week. We get paid when the brand grows, not on a traditional agency retainer.
+How pricing works:
 
-Results: for Boxed Joy Co., a candy brand that sells live on TikTok, revenue for July and August 2026 was up 297% on the two months before, with orders up 350% and new customers up 190%.
+- Performance: for founder-led brands. Visyn earns a share of the sales on the channels it runs.
+- Retainer: for established brands and larger programs. A fixed monthly fee for a dedicated team, with an optional bonus tied to agreed targets.
+- Either way, it starts with a free Live Growth Audit: a review of the brand's TikTok, ads, Shopify and email, with a short written plan.
+
+Results: Boxed Joy Co., a candy shop that sells live on TikTok, grew average monthly sales 650% (7.5 times) in its first four months with Visyn, July to October 2026 against January to June 2026. Orders rose 682%, new customers 771% and site conversion 127%, driven by SMS live alerts, a live banner on the website, new pricing with a $49 free-shipping goal, automated email flows and a rewards program.
 
 ## Pages
 
-- [Home](https://visyn.studio/): what Visyn Studio does, how it works, client results and how it compares with other agencies
-- [Services](https://visyn.studio/services): TikTok Live and Shop management, ads, email and SMS, Amazon strategy and custom tools
+- [Home](https://visyn.studio/): what Visyn Studio does, how it works, client results, pricing and how it compares with other agencies
+- [Boxed Joy Co. case study](https://visyn.studio/case-studies/boxed-joy-co): the full results, by channel, with sources
+- [Services](https://visyn.studio/services): TikTok Live and Shop management, ads, email and SMS, Amazon strategy, custom tools, and how pricing works
 - [Contact](https://visyn.studio/contact): book a growth call or email hello@visyn.studio
 - [Book a growth call](https://meetings.hubspot.com/philip-koberlein/discovery): a 30-minute call, booked through HubSpot
 
