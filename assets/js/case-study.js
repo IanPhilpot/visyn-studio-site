@@ -12,11 +12,13 @@
   const plays = function () {
     return root.classList.contains("motion-ok") && !root.classList.contains("motion-paused");
   };
-  function onceSeen(el, threshold, fn) {
+  // Run fn after ms on screen; scrolling past starts the wait again.
+  function afterSeen(el, threshold, ms, fn) {
+    let timer = 0;
     const io = new IntersectionObserver(function (entries) {
-      if (!entries.some(function (e) { return e.isIntersecting; })) return;
-      io.disconnect();
-      fn();
+      clearTimeout(timer);
+      if (!entries[entries.length - 1].isIntersecting) return;
+      timer = setTimeout(function () { io.disconnect(); fn(); }, plays() ? ms : 0);
     }, { threshold: threshold });
     io.observe(el);
   }
@@ -39,11 +41,7 @@
     });
     if (!plays()) return;
     set("before");
-    onceSeen(scene, 0.5, function () {
-      if (touched) return;
-      if (!plays()) { set("after"); return; }
-      setTimeout(function () { if (!touched) set("after"); }, 2600);
-    });
+    afterSeen(scene, 0.5, 2400, function () { if (!touched) set("after"); });
   });
 
   // ── The candy year ────────────────────────────────────────
@@ -67,21 +65,27 @@
   range.addEventListener("input", function () { held = true; draw(); });
   ["pointerdown", "keydown"].forEach(function (t) { range.addEventListener(t, function () { held = true; }); });
   range.addEventListener("change", function () { range.value = Math.round(Number(range.value)); draw(); });
+  // Arrow keys move a whole month at a time.
+  range.addEventListener("keydown", function (e) {
+    const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (!by) return;
+    e.preventDefault();
+    range.value = Math.round(Number(range.value)) + by;
+    draw();
+  });
   if (!plays()) { draw(); return; }
   range.value = 6;
   draw();
-  onceSeen(range.closest(".year").querySelector(".year-plot"), 0.6, function () {
-    setTimeout(function () {
+  afterSeen(document.querySelector(".year-plot"), 0.6, 2400, function () {
+    if (held) return;
+    if (!plays()) { range.value = 11; draw(); return; }
+    const t0 = performance.now();
+    requestAnimationFrame(function step(t) {
       if (held) return;
-      if (!plays()) { range.value = 11; draw(); return; }
-      const t0 = performance.now();
-      requestAnimationFrame(function step(t) {
-        if (held) return;
-        const k = Math.min(1, Math.max(0, (t - t0) / 3000));
-        range.value = 6 + 5 * k;
-        draw();
-        if (k < 1) requestAnimationFrame(step);
-      });
-    }, 2600);
+      const k = Math.min(1, Math.max(0, (t - t0) / 3000));
+      range.value = 6 + 5 * k;
+      draw();
+      if (k < 1) requestAnimationFrame(step);
+    });
   });
 })();
