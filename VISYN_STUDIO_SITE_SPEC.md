@@ -258,6 +258,12 @@ their own periods and sources on the page (Klaviyo, Yotpo Loyalty). The page
 shows percentages and policy prices only — **no dollar revenue** without
 Kelly's sign-off.
 
+**Hero.** Lime Cream band: a phone on a live in front of a ring light, with
+candy pouring out and piling up (`assets/js/live-hero.js`, styles in 18b).
+Pressing the phone throws more. The chat is made up and labelled
+"Illustration, not a real chat." The pink, orange, teal and violet candy
+colours are for this artwork only.
+
 The homepage cards above use a different window (Jul+Aug vs May+Jun), and say
 so in their caption.
 

@@ -71,13 +71,54 @@
 
 <main id="main">
 
-<!-- Intro -->
-<section class="section" id="top">
-  <div class="section-inner prose">
-    <h1>Kelly kept going live. We grew the rest.</h1>
-    <p class="cs-lede">How Boxed Joy Co., a candy shop that sells live on TikTok, grew monthly sales 650% in four months.</p>
-    <p>Boxed Joy Co. is a US online candy shop. Its founder, Kelly, sells pick ’n’ mix, imported chocolate and snack boxes live on TikTok. Visyn started working with her in early July 2026.</p>
+<!-- Intro: a live, with candy pouring out of it -->
+<section class="live-hero" id="top">
+  <div class="live-inner">
+    <div class="live-copy">
+      <h1>Kelly kept going live. We grew the rest.</h1>
+      <p class="cs-lede">How Boxed Joy Co., a candy shop that sells live on TikTok, grew monthly sales 650% in four months.</p>
+      <p>Boxed Joy Co. is a US online candy shop. Its founder, Kelly, sells pick ’n’ mix, imported chocolate and snack boxes live on TikTok. Visyn started working with her in early July 2026.</p>
+    </div>
+    <div class="live-stage">
+      <svg class="ringlight" viewBox="0 0 520 520" aria-hidden="true" focusable="false">
+        <circle cx="260" cy="260" r="226" fill="none" stroke="#271442" stroke-width="50"/>
+        <circle cx="260" cy="260" r="226" fill="none" stroke="#FCFCFC" stroke-width="38"/>
+      </svg>
+      <button type="button" class="phone" id="live-phone" aria-label="Throw candy from the live">
+        <svg class="phone-scene" viewBox="0 0 280 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A55A6"/><stop offset="1" stop-color="#3E2154"/></linearGradient>
+            <clipPath id="bagclip"><path d="M78 330 L202 330 L194 506 L86 506Z"/></clipPath>
+          </defs>
+          <rect width="280" height="560" fill="url(#wall)"/>
+          <g id="shelves"></g>
+          <rect y="346" width="280" height="214" fill="#EFE6B9"/>
+          <rect y="346" width="280" height="9" fill="#FFFE9B"/>
+          <g transform="translate(0 -120)">
+          <ellipse cx="152" cy="505" rx="86" ry="12" fill="#271442" opacity=".22"/>
+          <g id="bagcandy"></g>
+          <path d="M78 330 l12.4 -10 12.4 10 12.4 -10 12.4 10 12.4 -10 12.4 10 12.4 -10 12.4 10 12.4 -10 12.4 10 L194 506 L86 506Z" fill="#FCFCFC"/>
+          <g clip-path="url(#bagclip)">
+            <path d="M94 330h18l-2 176h-14zM131 330h18v176h-18zM168 330h18l-4 176h-14z" fill="#F0527F"/>
+            <path d="M172 320h40v190h-40z" fill="#271442" opacity=".14"/>
+          </g>
+          <rect x="97" y="392" width="86" height="46" rx="8" fill="#271442"/>
+          <text x="140" y="421" text-anchor="middle" font-family="Jost,sans-serif" font-weight="700" font-size="15" fill="#FFFE9B">pick ’n’ mix</text>
+          </g>
+        </svg>
+        <span class="live-top" aria-hidden="true"><span class="live-shop"><i>B</i>Boxed Joy Co.</span><span class="live-tag">LIVE</span></span>
+        <span class="live-hearts" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="live-chat" id="live-chat" aria-hidden="true"></span>
+        <span class="live-tap" aria-hidden="true">Tap to throw candy</span>
+      </button>
+    </div>
   </div>
+  <canvas id="candy" aria-hidden="true"></canvas>
+  <p class="live-note">Illustration, not a real chat.</p>
+  <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" aria-label="Pause animations" title="Pause animations">
+    <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg>
+    <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+  </button>
 </section>
 
 <!-- Headline results — Amethyst band, Lime Cream figures -->
@@ -283,6 +324,7 @@
 </div>
 
 <script src="/assets/js/site.js"></script>
+<script src="/assets/js/live-hero.js"></script>
 
 </body>
 </html>

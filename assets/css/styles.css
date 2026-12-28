@@ -1684,6 +1684,72 @@ a { color: inherit; }
 }
 
 /* -------------------------------------------------------------
+   18b. LIVE HERO (case study page)
+   A phone on a live in front of a ring light, on Lime Cream. Candy is
+   drawn on #candy by live-hero.js. The candy hues live only in the art.
+   ------------------------------------------------------------- */
+.live-hero { position: relative; overflow: hidden; background: var(--lime-cream); color: var(--carbon); isolation: isolate; }
+.live-inner {
+  max-width: calc(var(--container) + 2 * var(--container-pad)); margin: 0 auto; padding: 0 var(--container-pad);
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: var(--space-4); min-height: 720px;
+}
+.live-copy { position: relative; z-index: 3; align-self: center; padding: var(--space-5) 0 170px; min-width: 0; }
+.live-copy h1 { color: var(--amethyst); max-width: 13.5ch; font-size: clamp(2.5rem, 5.6vw, 4.4rem); text-wrap: balance; }
+.live-copy .cs-lede { max-width: 32ch; }
+.live-copy p { max-width: 50ch; }
+.live-stage { position: relative; min-width: 0; display: flex; justify-content: center; align-items: flex-end; }
+.ringlight { position: absolute; z-index: 0; bottom: 150px; left: 50%; width: 540px; max-width: none; transform: translateX(-50%); }
+.phone {
+  position: relative; z-index: 1; flex: none; width: 306px; height: 610px; margin-bottom: 14px; padding: 0; overflow: hidden;
+  border: 12px solid var(--amethyst); border-radius: 46px; background: var(--prism-plum); cursor: pointer;
+  transform: rotate(4deg); transform-origin: 50% 100%; box-shadow: 22px 18px 0 rgba(39, 20, 66, .16);
+  font-family: var(--font-display); color: var(--near-white); text-align: left; -webkit-tap-highlight-color: transparent;
+  transition: transform 200ms var(--ease);
+}
+.phone:hover { transform: rotate(2.5deg) scale(1.01); }
+.phone:active { transform: rotate(4deg) scale(.985); }
+.phone:focus-visible { outline: 4px solid var(--amethyst); outline-offset: 6px; border-radius: 46px; }
+.phone > * { pointer-events: none; }
+.phone-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.live-top { position: absolute; inset: 18px 14px auto; display: flex; justify-content: space-between; align-items: center; }
+.live-shop { display: inline-flex; align-items: center; gap: 8px; padding: 4px 13px 4px 4px; border-radius: 99px; background: rgba(39, 20, 66, .82); font-weight: 600; font-size: 15px; line-height: 1.2; }
+.live-shop i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--lime-cream); color: var(--amethyst); font-style: normal; font-weight: 700; }
+.live-tag { padding: 4px 9px; border-radius: 7px; background: #C81E4E; font-weight: 700; font-size: 14px; line-height: 1.3; }
+.live-chat { position: absolute; left: 12px; right: 62px; bottom: 154px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.live-chat span { max-width: 100%; padding: 6px 12px; border-radius: 14px; background: rgba(39, 20, 66, .86); font-weight: 500; font-size: 15px; line-height: 1.3; }
+.live-chat .order { background: var(--lime-cream); color: var(--amethyst); font-weight: 700; }
+.live-tap { position: absolute; left: 12px; right: 12px; bottom: 106px; padding: 9px 14px; border-radius: 99px; background: var(--near-white); color: var(--amethyst); font-weight: 700; font-size: 16px; line-height: 1.2; text-align: center; }
+.live-hearts { position: absolute; right: 20px; bottom: 160px; width: 34px; height: 260px; }
+.live-hearts i { position: absolute; bottom: 0; left: 4px; width: 26px; height: 24px; background: #FF7FA3; clip-path: path("M13 23C5 17 0 12 0 7a6.6 6.6 0 0 1 13-2.2A6.6 6.6 0 0 1 26 7c0 5-5 10-13 16z"); }
+.live-hearts i:nth-child(1) { transform: translateY(-20px); }
+.live-hearts i:nth-child(2) { background: var(--lime-cream); transform: translate(-7px, -88px) scale(.8); }
+.live-hearts i:nth-child(3) { background: #FF9A3D; transform: translate(5px, -150px) scale(.65); }
+#candy { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.live-note { position: absolute; z-index: 3; margin: 0; top: 14px; right: max(var(--container-pad), calc((100% - var(--container)) / 2)); font-size: 14px; line-height: 1.3; color: var(--amethyst); }
+.live-hero .motion-toggle { z-index: 4; bottom: auto; top: 44px; background: var(--amethyst); border-color: var(--amethyst); }
+@media (prefers-reduced-motion: no-preference) {
+  .live-chat span { animation: chat-in 320ms var(--ease) both; }
+  .live-hearts i { animation: heart-up 3.6s linear infinite; }
+  .live-hearts i:nth-child(2) { animation-delay: -1.2s; }
+  .live-hearts i:nth-child(3) { animation-delay: -2.4s; }
+}
+.motion-paused .live-hearts i { animation-play-state: paused; }
+@keyframes chat-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes heart-up { 0% { transform: translate(0, 0) scale(.5); opacity: 0; } 12% { opacity: 1; } 50% { transform: translate(-9px, -120px) scale(.95); } 85% { opacity: 1; } 100% { transform: translate(5px, -235px) scale(.7); opacity: 0; } }
+@media (max-width: 1040px) { .ringlight { width: 460px; bottom: 190px; } }
+@media (max-width: 860px) {
+  .live-inner { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; }
+  .live-copy { padding: 4.5rem 0 var(--space-3); }
+  .live-copy h1 { max-width: 14ch; }
+  .live-stage { height: 620px; align-items: flex-start; }
+  .ringlight { width: 440px; top: 30px; bottom: auto; }
+  .phone { width: 280px; height: 556px; margin: 24px 0 0; }
+  .live-hero .motion-toggle { top: 12px; }
+  .live-note { left: var(--container-pad); right: auto; top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .live-tap { display: none; } .phone { cursor: default; } }
+
+/* -------------------------------------------------------------
    19. REDUCED MOTION
    ------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
