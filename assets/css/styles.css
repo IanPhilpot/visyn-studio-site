@@ -1750,6 +1750,35 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { .live-tap { display: none; } .phone { cursor: default; } }
 
 /* -------------------------------------------------------------
+   18c. GAP CARDS (case study page)
+   What was missing around the lives: four illustrated cards, drawn
+   as inline SVG in the hero's candy colours.
+   ------------------------------------------------------------- */
+.gap-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-4); }
+.gap-card { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border-radius: 26px; background: var(--card); color: var(--ink); }
+.gap-card--alerts  { --card: var(--prism-violet);     --ink: var(--near-white); }
+.gap-card--buyers  { --card: var(--lime-cream);       --ink: var(--amethyst); }
+.gap-card--site    { --card: var(--prism-green-deep); --ink: var(--near-white); }
+.gap-card--baskets { --card: #FF9DB8;                 --ink: var(--amethyst); }
+.gap-copy { padding: 2rem 2rem var(--space-3); }
+.gap-copy h3 { margin-bottom: 0.4rem; font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; color: inherit; }
+.gap-copy p { margin: 0; max-width: 34ch; }
+.gap-art { display: block; width: 100%; height: auto; font-family: var(--font-display); }
+.gap-art .pop, .gap-art .spider, .gap-art .wave { transform-box: fill-box; transform-origin: 50% 60%; }
+/* Each scene plays once as its card comes into view. Paused or without
+   motion, the finished picture is simply there. */
+.motion-ok:not(.motion-paused) .gap-card:not(.is-in) .pop { opacity: 0; }
+.motion-ok:not(.motion-paused) .gap-card.is-in .pop { animation: gap-pop 460ms cubic-bezier(.34, 1.56, .64, 1) var(--d) both; }
+.motion-ok:not(.motion-paused) .gap-card.is-in .wave { animation: gap-wave 1.3s ease-out var(--d) 3; }
+.motion-ok:not(.motion-paused) .gap-card:not(.is-in) .spider { transform: translateY(-170px); }
+.motion-ok:not(.motion-paused) .gap-card.is-in .spider { animation: gap-drop 1.5s cubic-bezier(.34, 1.4, .64, 1) 500ms both; }
+@keyframes gap-pop { from { opacity: 0; transform: translateY(16px) scale(.6); } }
+@keyframes gap-wave { 0% { opacity: 0; } 35% { opacity: var(--o); } 100% { opacity: 0; } }
+@keyframes gap-drop { from { transform: translateY(-170px); } }
+@media (max-width: 860px) { .gap-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) { .gap-copy { padding: 1.5rem 1.5rem var(--space-2); } }
+
+/* -------------------------------------------------------------
    19. REDUCED MOTION
    ------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {

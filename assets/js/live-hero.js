@@ -109,3 +109,17 @@ function stepCandy(list, W, H, dt) {
   setInterval(() => { if (!paused() && seen && !document.hidden) { li % 3 === 0 ? say('New order!', true) : say(LINES[li % LINES.length]); li++; } }, 2300);
   phone.addEventListener('click', () => { if (still) return; if (root.classList.contains('motion-paused')) document.getElementById('motion-toggle').click(); throwCandy(9); say('New order!', true); });
 }
+
+// ── Gap cards: play each scene once as it scrolls into view ──
+(function () {
+  const cards = document.querySelectorAll(".gap-card");
+  if (!cards.length || !document.documentElement.classList.contains("motion-ok")) return;
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.45 });
+  cards.forEach(function (card) { io.observe(card); });
+})();
