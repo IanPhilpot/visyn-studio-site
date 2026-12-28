@@ -262,14 +262,7 @@ Kelly's sign-off.
 candy pouring out and piling up (`assets/js/live-hero.js`, styles in 18b).
 Pressing the phone throws more. The chat is made up and labelled
 "Illustration, not a real chat." The pink, orange, teal and violet candy
-colours are for this page's artwork only (the hero and the gap cards).
-
-**Gap cards.** "Her lives were selling" shows the four problems as large
-illustrated cards (`.gap-cards`, styles in 18c): a live nobody is alerted to,
-nine unanswered "how do I order?" bubbles (the source says eight to ten), a
-grey cobwebbed site beside a colourful live, and three small baskets beside
-one full one (three in four orders). Each scene plays once on scroll. The SVGs
-are decorative, so the card text has to carry the facts on its own.
+colours are for this artwork only.
 
 The homepage cards above use a different window (Jul+Aug vs May+Jun), and say
 so in their caption.
