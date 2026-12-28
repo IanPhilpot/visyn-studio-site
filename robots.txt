@@ -1,0 +1,21 @@
+# visyn.studio
+# Every page is open to search engines and AI assistants. Pages that
+# shouldn't be indexed (About, 404) say so with a robots meta tag, which
+# crawlers can only read if they're allowed to fetch the page.
+
+User-agent: *
+Allow: /
+
+# AI search and assistant crawlers, named so the intent is explicit.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://visyn.studio/sitemap.xml

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Pages search engines should index. Leave out About (noindex by design),
+  the 404 page and any unlinked offer pages. Update <lastmod> when a page's
+  content changes, and add new public pages here.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://visyn.studio/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://visyn.studio/services</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://visyn.studio/contact</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://visyn.studio/privacy</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+</urlset>

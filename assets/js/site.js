@@ -252,6 +252,30 @@ document.querySelectorAll("[data-book]").forEach(function (el) {
   el.setAttribute("href", BOOKING_URL);
 });
 
+// ── Google Analytics events ─────────────────────────────────
+// Page views come from the Google tag in each page's <head>. These add
+// the two actions that matter: opening the booking page and starting an
+// email. In GA4, mark book_call_click as a key event (Admin > Events).
+// Bookings themselves finish on HubSpot, so HubSpot holds the true count.
+(function () {
+  function track(name, params) {
+    if (typeof window.gtag === "function") window.gtag("event", name, params);
+  }
+  function label(el) {
+    return (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 100);
+  }
+  document.querySelectorAll("[data-book]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      track("book_call_click", { link_text: label(el), link_url: BOOKING_URL });
+    });
+  });
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (el) {
+    el.addEventListener("click", function () {
+      track("email_click", { link_text: label(el) });
+    });
+  });
+})();
+
 // ── Dynamic copyright year ──────────────────────────────────
 document.querySelectorAll("[data-year]").forEach(function (el) {
   el.textContent = String(new Date().getFullYear());
