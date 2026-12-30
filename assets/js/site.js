@@ -12,8 +12,8 @@
 // on to the intake form.
 const BOOKING_URL = "https://meetings.hubspot.com/philip-koberlein/discovery";
 
-// Boxed Joy Co. stat cards. Figures come from the store's own order export
-// for May-Aug 2026; see VISYN_STUDIO_SITE_SPEC.md for how they are derived.
+// Boxed Joy Co. stat cards. Same figures as the case study page: monthly
+// averages, Jul-Oct against Jan-Jun 2026. See VISYN_STUDIO_SITE_SPEC.md.
 // These are a real brand's revenue figures, so the block stays gated.
 const SHOW_BOXED_JOY_STATS = true;
 
@@ -214,7 +214,7 @@ if (!REDUCED_MOTION && CAN_OBSERVE) document.documentElement.classList.add("moti
     const start = performance.now();
     const duration = 1400;
     (function frame(now) {
-      const p = Math.min(1, (now - start) / duration);
+      const p = Math.min(1, Math.max(0, (now - start) / duration));
       el.textContent = text(el, Math.round(target * (1 - Math.pow(1 - p, 3))));
       if (p < 1) requestAnimationFrame(frame);
     })(start);
@@ -230,6 +230,20 @@ if (!REDUCED_MOTION && CAN_OBSERVE) document.documentElement.classList.add("moti
     el.textContent = text(el, 0);
     io.observe(el);
   });
+})();
+
+// ── Prism chart ─────────────────────────────────────────────
+// The homepage's Boxed Joy columns rise once, when they come on screen.
+(function () {
+  const chart = document.getElementById("prism-chart");
+  if (!chart || REDUCED_MOTION || !CAN_OBSERVE) return;
+  chart.classList.add("is-waiting");
+  const io = new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting) return;
+    io.disconnect();
+    chart.classList.remove("is-waiting");
+  }, { threshold: 0.4 });
+  io.observe(chart);
 })();
 
 // ── Founding seats ──────────────────────────────────────────
