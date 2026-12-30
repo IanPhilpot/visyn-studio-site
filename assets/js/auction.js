@@ -11,7 +11,7 @@
   const $ = {};
   box.querySelectorAll("[data-bid]").forEach(function (el) { $[el.dataset.bid] = el; });
   const root = document.documentElement;
-  const LOTS = [["Sour mix, 1 lb", "#F0527F", "SOUR"], ["Gummy mix, 1 lb", "#2FA8A0", "GUMMY"], ["Chocolate mix, 1 lb", "#CF6A12", "CHOC"]];
+  const LOTS = [["Sour mix, half pound", "#F0527F", "SOUR"], ["Gummy mix, half pound", "#2FA8A0", "GUMMY"], ["Chocolate mix, half pound", "#CF6A12", "CHOC"]];
   const FANS = ["sourfan", "candydad", "mixqueen", "gummygal", "sweet_tooth"];
   const LENGTH = 15, LATE = 5, REST = 4.2;
   const label = box.querySelector(".bid-label");
@@ -64,7 +64,7 @@
     $.soldword.textContent = you ? "You won!" : "Sold!";
     $.soldto.textContent = you ? "for $" + price + ". Shame it’s only pretend." : "to " + leader + " for $" + price;
     box.classList.add("is-sold");
-    if (you) $.status.textContent = "You won the " + LOTS[lot][0] + " for $" + price + ". It’s only pretend.";
+    if (you) $.status.textContent = "You won the " + LOTS[lot][0].toLowerCase() + " for $" + price + ". It’s only pretend.";
     clock(); button();
   }
   $.button.addEventListener("click", function () {
