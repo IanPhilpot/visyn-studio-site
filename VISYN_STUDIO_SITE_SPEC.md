@@ -219,35 +219,21 @@ Body copy is capped at `--measure` (68ch, under the ~75-character target) with
 
 ---
 
-## 4b. Boxed Joy stat cards — how the figures were derived
+## 4b. Boxed Joy section on the homepage
 
-Source: Boxed Joy Co.'s own Shopify order export, 1 May – 31 Aug 2026
-(1,128 line-item rows / 752 orders, all USD).
+The homepage uses the case study's figures (4c), so the two pages always agree:
+monthly sales **+650%**, orders **+682%** and new customers **+771%**, monthly
+averages for Jul–Oct 2026 against Jan–Jun 2026, from Shopify analytics.
+Change them on both pages together.
 
-**Method**
+**Prism chart.** Beside the copy, 2026's monthly sales stand as cut-glass
+columns in the logo's colours: Amethyst before Visyn, Lime Cream and green
+after. Each height is that month over the January–June average, the same values
+as the candy columns on the case study. The columns rise once when they come on
+screen (`site.js`, "Prism chart"). Keep the candy colours off this page.
 
-- The export has one row per *line item*. Order-level rows are those carrying
-  a `Total`; continuation rows were excluded so orders are not double-counted.
-- Period split on `Created at`: **before** = May + Jun, **after** = Jul + Aug.
-- 4 cancelled orders excluded. Refunds netted off (`Total` − `Refunded Amount`);
-  22 orders carried refunds totalling $228.71.
-- Revenue basis is order `Total` (includes shipping and tax), matching what
-  the store's own Shopify reporting shows.
-
-**Published figures**
-
-| Card | Before | After | Change |
-|---|---|---|---|
-| revenue | $5,217.64 | $20,730.34 | **+297%** |
-| new customers (distinct emails) | 106 | 307 | **+190%** |
-| orders | 136 | 612 | **+350%** |
-
-**Not published, and why.** Average order value *fell* over the same period,
-from $38.36 to $33.87 (**−11.7%**). The direction holds on the median
-(−11.9%) and excluding shipping and tax (−12.3%), so it is real rather than a
-rounding artefact — a wave of smaller first-time orders pulled the average
-down while total revenue tripled. It was replaced with new customers rather
-than published as an increase.
+The copy says August was her best month because October also beat July. Until
+Dec 30, 2026 the cards used a May–August order export instead.
 
 ## 4c. Boxed Joy case study page — figures
 
@@ -283,8 +269,17 @@ keyboard, and the page still shows everything without JavaScript.
 
 Do not add a percentage for the cost increases or the margin.
 
-The homepage cards above use a different window (Jul+Aug vs May+Jun), and say
-so in their caption.
+**Live auctions.** The band after the headline numbers is a make-believe
+auction: the ring light is the countdown, made-up bidders bid, and a visitor
+can press Bid. A late bid adds five seconds. Styles are in 18d and the
+behaviour is in `assets/js/auction.js`. It must keep its "made-up bids" label
+and must never show a real buyer or a real price.
+
+The figure, **44%**, is TikTok Shop sales made during lives as a share of all
+live sales, Nov 1–29, 2026, shipping included, from Ian's live sales sheet (432
+auction orders in eight auction lives). "Mixed results" for the earlier tries
+comes from the June 29 and July 30, 2026 meeting notes. Do not name the
+platform she tried.
 
 ## 5. Open TODOs
 

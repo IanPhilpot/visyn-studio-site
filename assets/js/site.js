@@ -12,8 +12,8 @@
 // on to the intake form.
 const BOOKING_URL = "https://meetings.hubspot.com/philip-koberlein/discovery";
 
-// Boxed Joy Co. stat cards. Figures come from the store's own order export
-// for May-Aug 2026; see VISYN_STUDIO_SITE_SPEC.md for how they are derived.
+// Boxed Joy Co. stat cards. Same figures as the case study page: monthly
+// averages, Jul-Oct against Jan-Jun 2026. See VISYN_STUDIO_SITE_SPEC.md.
 // These are a real brand's revenue figures, so the block stays gated.
 const SHOW_BOXED_JOY_STATS = true;
 
