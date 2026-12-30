@@ -232,6 +232,20 @@ if (!REDUCED_MOTION && CAN_OBSERVE) document.documentElement.classList.add("moti
   });
 })();
 
+// ── Prism chart ─────────────────────────────────────────────
+// The homepage's Boxed Joy columns rise once, when they come on screen.
+(function () {
+  const chart = document.getElementById("prism-chart");
+  if (!chart || REDUCED_MOTION || !CAN_OBSERVE) return;
+  chart.classList.add("is-waiting");
+  const io = new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting) return;
+    io.disconnect();
+    chart.classList.remove("is-waiting");
+  }, { threshold: 0.4 });
+  io.observe(chart);
+})();
+
 // ── Founding seats ──────────────────────────────────────────
 (function () {
   const ticket = document.getElementById("founding-ticket");

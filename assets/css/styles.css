@@ -494,6 +494,7 @@ a { color: inherit; }
 .motion-paused .beam,
 .motion-paused .hero-prism .facet,
 .motion-paused .live-wave,
+.motion-paused .prism-chart .pc-a,
 .motion-paused .tile--live::before { animation-play-state: paused !important; }
 
 /* -------------------------------------------------------------
@@ -925,6 +926,37 @@ a { color: inherit; }
    ------------------------------------------------------------- */
 .results .section-title { max-width: 30ch; }
 .results-lede { font-size: var(--text-base); color: var(--near-white); }
+
+/* The year as cut-glass columns, in the logo's prism colours. */
+.results { position: relative; overflow: hidden; }
+.results .section-inner { position: relative; z-index: 1; }
+.results .beam--violet { --x: 62%; --from: 10deg; --to: -12deg; }
+.results .beam--lime { --x: 82%; --from: -12deg; --to: 14deg; --beam: rgba(255, 255, 148, 0.17); --beam-soft: rgba(255, 255, 148, 0.06); }
+.results-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-5); align-items: end; }
+.results-top .results-lede { margin-bottom: 0; }
+.prism-chart { margin: 0; min-width: 0; }
+.prism-chart figcaption { font-family: var(--font-display); font-weight: 600; font-size: var(--text-sm); color: var(--near-white); }
+.prism-chart svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-display); }
+.pc-a { fill: #7F5597; } .pc-b { fill: var(--prism-violet); } .pc-c { fill: #4C2B62; }
+.pc--with .pc-a { fill: var(--prism-lime); } .pc--with .pc-b { fill: #8FB05E; } .pc--with .pc-c { fill: var(--prism-green); }
+.pc-axis { stroke: var(--near-white-20); stroke-width: 2; }
+.pc-line { stroke: var(--lime-cream); stroke-width: 2.5; stroke-dasharray: 3 7; stroke-linecap: round; }
+.prism-chart text { text-anchor: middle; }
+.pc-m { fill: var(--near-white); font-size: 19px; font-weight: 500; }
+.pc-v { fill: var(--near-white); font-size: 19px; font-weight: 600; }
+.pc--with .pc-v { fill: var(--lime-cream); font-size: 23px; font-weight: 700; }
+.prism-chart .pc-tag { text-anchor: end; fill: var(--lime-cream); font-size: 21px; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .pc-body { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 900ms cubic-bezier(.2, .9, .25, 1.08) calc(var(--i) * 80ms); }
+  .pc-v { transition: opacity 400ms calc(500ms + var(--i) * 80ms); }
+  .is-waiting .pc-body { transform: scaleY(0); transition: none; }
+  .is-waiting .pc-v { opacity: 0; transition: none; }
+  .pc--with .pc-a { animation: pc-glint 5.5s ease-in-out calc(var(--i) * 260ms) infinite; }
+}
+@keyframes pc-glint { 0%, 70%, 100% { fill: var(--prism-lime); } 82% { fill: #FFFFDF; } }
+@media (max-width: 960px) {
+  .results-top { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+}
 
 .stats {
   display: grid;
@@ -1636,8 +1668,6 @@ a { color: inherit; }
 .treat::before { content: ""; position: absolute; z-index: -1; inset: 11%; border-radius: 50%; background: var(--amethyst); }
 .treat b { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; color: var(--lime-cream); }
 .treat span { max-width: 8.5ch; font-weight: 600; font-size: var(--text-sm); line-height: 1.2; }
-.newest { position: relative; --from: var(--amethyst); padding-top: 8rem; }
-.newest .cs-source { margin-top: var(--space-4); }
 @media (prefers-reduced-motion: no-preference) { .treat:hover { animation: treat-spin 700ms var(--ease); } @keyframes treat-spin { 50% { transform: rotate(-8deg) scale(1.05); } } }
 
 @media (max-width: 860px) {
@@ -1653,6 +1683,73 @@ a { color: inherit; }
 :root { --mint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='translate(50 50) rotate(0) scale(1.07)'%3E%3Ccircle r='42' fill='%23FCFCFC' stroke='%23B92C58' stroke-width='4'/%3E%3Cg fill='%23F0527F'%3E%3Cpath transform='rotate(0)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(60)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(120)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(180)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(240)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(300)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3C/g%3E%3C/g%3E%3Cpath d='M38 38 26 50l12 12M62 38l12 12-12 12' fill='none' stroke='%23271442' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .year-col { --fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23E4DEEA'/%3E%3Cg transform='translate(10 12) rotate(0) scale(0.34)'%3E%3Ccircle r='42' fill='%23FCFCFC' stroke='%239A8FAA' stroke-width='4'/%3E%3Cg fill='%23B9AFC6'%3E%3Cpath transform='rotate(0)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(60)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(120)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(180)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(240)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(300)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(10 76) rotate(0) scale(0.34)'%3E%3Ccircle r='42' fill='%23FCFCFC' stroke='%239A8FAA' stroke-width='4'/%3E%3Cg fill='%23B9AFC6'%3E%3Cpath transform='rotate(0)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(60)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(120)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(180)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(240)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(300)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(74 12) rotate(0) scale(0.34)'%3E%3Ccircle r='42' fill='%23FCFCFC' stroke='%239A8FAA' stroke-width='4'/%3E%3Cg fill='%23B9AFC6'%3E%3Cpath transform='rotate(0)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(60)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(120)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(180)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(240)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(300)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(74 76) rotate(0) scale(0.34)'%3E%3Ccircle r='42' fill='%23FCFCFC' stroke='%239A8FAA' stroke-width='4'/%3E%3Cg fill='%23B9AFC6'%3E%3Cpath transform='rotate(0)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(60)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(120)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(180)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(240)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(300)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(42 10) rotate(0) scale(0.32)'%3E%3Cpath d='M-36 34Q-40-38 0-38T36 34Q0 44-36 34Z' fill='%23B9AFC6'/%3E%3Cpath d='M-22 8Q-20-20-4-25' fill='none' stroke='%23D6CFDF' stroke-width='7' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(42 74) rotate(0) scale(0.32)'%3E%3Cpath d='M-36 34Q-40-38 0-38T36 34Q0 44-36 34Z' fill='%23B9AFC6'/%3E%3Cpath d='M-22 8Q-20-20-4-25' fill='none' stroke='%23D6CFDF' stroke-width='7' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(-4 38) rotate(0) scale(0.34)'%3E%3Ccircle r='30' fill='none' stroke='%239A8FAA' stroke-width='28'/%3E%3Ccircle r='30' fill='none' stroke='%23B9AFC6' stroke-width='23'/%3E%3Cpath d='M-30-8A31 31 0 0 1-8-30' fill='none' stroke='%23D6CFDF' stroke-width='6' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(60 38) rotate(0) scale(0.34)'%3E%3Ccircle r='30' fill='none' stroke='%239A8FAA' stroke-width='28'/%3E%3Ccircle r='30' fill='none' stroke='%23B9AFC6' stroke-width='23'/%3E%3Cpath d='M-30-8A31 31 0 0 1-8-30' fill='none' stroke='%23D6CFDF' stroke-width='6' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(30 40) rotate(0) scale(0.34)'%3E%3Cpath d='M0 38C-26 20-42 4-42-13A21 21 0 0 1 0-22 21 21 0 0 1 42-13C42 4 26 20 0 38Z' fill='%23B9AFC6'/%3E%3Cpath d='M-30-12A11 11 0 0 1-18-24' fill='none' stroke='%23D6CFDF' stroke-width='7' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(4 -6) rotate(0) scale(0.32)'%3E%3Ccircle r='42' fill='%23FCFCFC' stroke='%239A8FAA' stroke-width='4'/%3E%3Cg fill='%23B9AFC6'%3E%3Cpath transform='rotate(0)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(60)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(120)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(180)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(240)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(300)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(4 58) rotate(0) scale(0.32)'%3E%3Ccircle r='42' fill='%23FCFCFC' stroke='%239A8FAA' stroke-width='4'/%3E%3Cg fill='%23B9AFC6'%3E%3Cpath transform='rotate(0)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(60)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(120)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(180)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(240)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(300)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(68 -6) rotate(0) scale(0.32)'%3E%3Ccircle r='42' fill='%23FCFCFC' stroke='%239A8FAA' stroke-width='4'/%3E%3Cg fill='%23B9AFC6'%3E%3Cpath transform='rotate(0)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(60)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(120)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(180)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(240)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(300)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(68 58) rotate(0) scale(0.32)'%3E%3Ccircle r='42' fill='%23FCFCFC' stroke='%239A8FAA' stroke-width='4'/%3E%3Cg fill='%23B9AFC6'%3E%3Cpath transform='rotate(0)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(60)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(120)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(180)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(240)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(300)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
 .year-col--with { --fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFE1EA'/%3E%3Cg transform='translate(10 12) rotate(0) scale(0.34)'%3E%3Ccircle r='42' fill='%23FCFCFC' stroke='%23B92C58' stroke-width='4'/%3E%3Cg fill='%23F0527F'%3E%3Cpath transform='rotate(0)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(60)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(120)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(180)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(240)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(300)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(10 76) rotate(0) scale(0.34)'%3E%3Ccircle r='42' fill='%23FCFCFC' stroke='%23B92C58' stroke-width='4'/%3E%3Cg fill='%23F0527F'%3E%3Cpath transform='rotate(0)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(60)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(120)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(180)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(240)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(300)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(74 12) rotate(0) scale(0.34)'%3E%3Ccircle r='42' fill='%23FCFCFC' stroke='%23B92C58' stroke-width='4'/%3E%3Cg fill='%23F0527F'%3E%3Cpath transform='rotate(0)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(60)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(120)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(180)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(240)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(300)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(74 76) rotate(0) scale(0.34)'%3E%3Ccircle r='42' fill='%23FCFCFC' stroke='%23B92C58' stroke-width='4'/%3E%3Cg fill='%23F0527F'%3E%3Cpath transform='rotate(0)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(60)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(120)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(180)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(240)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(300)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(42 10) rotate(0) scale(0.32)'%3E%3Cpath d='M-36 34Q-40-38 0-38T36 34Q0 44-36 34Z' fill='%23FF9A3D'/%3E%3Cpath d='M-22 8Q-20-20-4-25' fill='none' stroke='%23FFC588' stroke-width='7' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(42 74) rotate(0) scale(0.32)'%3E%3Cpath d='M-36 34Q-40-38 0-38T36 34Q0 44-36 34Z' fill='%23FF9A3D'/%3E%3Cpath d='M-22 8Q-20-20-4-25' fill='none' stroke='%23FFC588' stroke-width='7' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(-4 38) rotate(0) scale(0.34)'%3E%3Ccircle r='30' fill='none' stroke='%23187770' stroke-width='28'/%3E%3Ccircle r='30' fill='none' stroke='%232FA8A0' stroke-width='23'/%3E%3Cpath d='M-30-8A31 31 0 0 1-8-30' fill='none' stroke='%238ADAD4' stroke-width='6' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(60 38) rotate(0) scale(0.34)'%3E%3Ccircle r='30' fill='none' stroke='%23187770' stroke-width='28'/%3E%3Ccircle r='30' fill='none' stroke='%232FA8A0' stroke-width='23'/%3E%3Cpath d='M-30-8A31 31 0 0 1-8-30' fill='none' stroke='%238ADAD4' stroke-width='6' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(30 40) rotate(0) scale(0.34)'%3E%3Cpath d='M0 38C-26 20-42 4-42-13A21 21 0 0 1 0-22 21 21 0 0 1 42-13C42 4 26 20 0 38Z' fill='%237CB342'/%3E%3Cpath d='M-30-12A11 11 0 0 1-18-24' fill='none' stroke='%23B5DC82' stroke-width='7' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(4 -6) rotate(0) scale(0.32)'%3E%3Ccircle r='42' fill='%23FCFCFC' stroke='%235B2F78' stroke-width='4'/%3E%3Cg fill='%238A55A6'%3E%3Cpath transform='rotate(0)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(60)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(120)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(180)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(240)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(300)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(4 58) rotate(0) scale(0.32)'%3E%3Ccircle r='42' fill='%23FCFCFC' stroke='%235B2F78' stroke-width='4'/%3E%3Cg fill='%238A55A6'%3E%3Cpath transform='rotate(0)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(60)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(120)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(180)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(240)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(300)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(68 -6) rotate(0) scale(0.32)'%3E%3Ccircle r='42' fill='%23FCFCFC' stroke='%235B2F78' stroke-width='4'/%3E%3Cg fill='%238A55A6'%3E%3Cpath transform='rotate(0)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(60)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(120)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(180)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(240)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(300)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(68 58) rotate(0) scale(0.32)'%3E%3Ccircle r='42' fill='%23FCFCFC' stroke='%235B2F78' stroke-width='4'/%3E%3Cg fill='%238A55A6'%3E%3Cpath transform='rotate(0)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(60)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(120)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(180)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(240)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3Cpath transform='rotate(300)' d='M0 0Q22-3 41 0A41 41 0 0 1 35.5 20.5Q18 12 0 0'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+
+/* -------------------------------------------------------------
+   18d. LIVE AUCTION (case study page)
+   A make-believe auction you can bid in. The ring light is the clock;
+   auction.js sets --left (0 to 100) and the .is-* states.
+   ------------------------------------------------------------- */
+.fix--auction { --band: #FF9DB8; --from: var(--amethyst); }
+.fix.fix--auction .fix-inner { grid-template: "problem stage" auto "answer stage" 1fr / minmax(0, 1fr) minmax(0, 1.12fr); }
+.fix--auction .fix-problem p:last-child { max-width: 46ch; }
+.bid-roll { display: block; width: 100%; height: auto; margin: 0.4rem 0 0.8rem; }
+.bid-stage { --left: 60; grid-area: stage; position: relative; display: grid; justify-items: center; align-content: start; min-width: 0; padding: 18px 0 var(--space-4); font-family: var(--font-display); }
+.bid-ring { position: absolute; top: 46px; left: 50%; width: 560px; max-width: 108%; height: auto; aspect-ratio: 1; transform: translateX(-50%); overflow: visible; }
+.bid-ring circle { fill: none; }
+.bid-ring-back { stroke: var(--near-white); stroke-width: 44; }
+.bid-ring-time { stroke: var(--moss); stroke-width: 28; stroke-dasharray: var(--left) 100; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dasharray 120ms linear, stroke 200ms; }
+.bid-phone { position: relative; width: 300px; height: 600px; overflow: hidden; border: 11px solid var(--amethyst); border-radius: 44px; background: linear-gradient(#8A55A6, #5B2F78 70%); box-shadow: 18px 16px 0 rgba(39, 20, 66, .16); color: var(--near-white); }
+.bid-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bid-stripe { fill: var(--bag, #F0527F); transition: fill 300ms; }
+.bid-label { fill: var(--lime-cream); font-size: 21px; font-weight: 700; text-anchor: middle; letter-spacing: .5px; }
+.bid-pop { opacity: 0; }
+.bid-top { position: absolute; inset: 14px 12px auto; display: flex; justify-content: space-between; align-items: center; }
+.bid-clock { position: absolute; top: 62px; left: 0; right: 0; text-align: center; }
+.bid-clock b { display: inline-block; min-width: 4.4ch; padding: 2px 16px; border-radius: 99px; background: var(--amethyst); color: var(--lime-cream); font-size: 34px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.bid-clock span { position: absolute; top: 9px; left: calc(50% + 62px); font-size: 17px; font-weight: 700; color: var(--lime-cream); opacity: 0; }
+.bid-chat { position: absolute; left: 10px; right: 40px; bottom: 170px; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.bid-chat span { padding: 5px 11px; border-radius: 13px; background: rgba(39, 20, 66, .86); font-size: 15px; font-weight: 500; line-height: 1.3; }
+.bid-chat .me { background: var(--lime-cream); color: var(--amethyst); font-weight: 700; }
+.bid-sold { position: absolute; top: 116px; left: 10px; right: 10px; padding: 8px 10px 10px; border-radius: 16px; background: var(--lime-cream); color: var(--amethyst); text-align: center; opacity: 0; transform: rotate(-5deg) scale(.4); }
+.bid-sold b { display: block; font-size: 38px; line-height: 1.05; }
+.bid-sold span { font-size: 16px; font-weight: 600; }
+.bid-card { position: absolute; inset: auto 8px 8px; padding: 12px 12px 12px; border-radius: 22px 22px 28px 28px; background: var(--near-white); color: var(--amethyst); }
+.bid-card p { margin: 0; }
+.bid-lot { font-size: 17px; font-weight: 700; line-height: 1.2; }
+.bid-now { display: flex; justify-content: space-between; align-items: center; min-height: 40px; font-size: 15px; font-weight: 500; line-height: 1.2; }
+.bid-now b { font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; }
+.bid-btn { width: 100%; min-height: 48px; margin-top: 4px; border: 0; border-radius: 99px; background: #C81E4E; color: var(--near-white); font-family: inherit; font-weight: 700; font-size: 1.1875rem; cursor: pointer; transition: background-color 160ms var(--ease), transform 120ms var(--ease); }
+.bid-btn:hover { background: #A81640; }
+.bid-btn:active { transform: scale(.97); }
+.bid-btn:focus-visible { outline: 3px solid var(--amethyst); outline-offset: 2px; border-radius: 99px; }
+.bid-btn[aria-disabled="true"] { background: #6B5C80; cursor: default; }
+.bid-note { position: relative; margin: 14px 0 0; font-size: 1rem; font-weight: 500; text-align: center; color: var(--amethyst); }
+.is-last .bid-ring-time { stroke: #C81E4E; }
+.is-last .bid-clock b { background: #C81E4E; color: var(--near-white); }
+.is-sold .bid-sold { opacity: 1; transform: rotate(-5deg); }
+.is-sold .bid-chat { opacity: 0; }
+.sources { padding-top: var(--space-4); padding-bottom: var(--space-4); }
+.sources .cs-source { margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .bid-chat span { animation: chat-in 260ms var(--ease) both; }
+  .bid-sold { transition: opacity 160ms, transform 420ms cubic-bezier(.34, 1.56, .64, 1); }
+  .is-last .bid-clock b { animation: bid-pulse 1s ease-in-out infinite; }
+  .is-extended .bid-clock span { animation: bid-extra 1.3s var(--ease); }
+  .is-sold .bid-pop { animation: bid-burst 1.5s cubic-bezier(.15, .7, .4, 1) both; }
+  .bid-now b.is-up { animation: bid-up 300ms var(--ease); }
+  .bid-bag { transform-box: fill-box; transform-origin: 50% 100%; animation: bid-sway 3.2s ease-in-out infinite; }
+}
+.motion-paused .bid-clock b, .motion-paused .bid-bag, .motion-paused .bid-pop { animation-play-state: paused; }
+@keyframes bid-pulse { 50% { transform: scale(1.09); } }
+@keyframes bid-extra { 0% { opacity: 0; transform: translateY(8px); } 20%, 65% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-10px); } }
+@keyframes bid-burst { 0% { opacity: 0; transform: scale(.4); } 15% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1.15); } }
+@keyframes bid-up { 40% { transform: scale(1.28); } }
+@keyframes bid-sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+@media (max-width: 860px) {
+  .fix.fix--auction .fix-inner { grid-template: "problem" auto "stage" auto "answer" auto / minmax(0, 1fr); }
+  .fix--auction .fix-answer { margin-top: 0; }
+  .bid-ring { width: 470px; }
+}
 
 /* -------------------------------------------------------------
    19. REDUCED MOTION
