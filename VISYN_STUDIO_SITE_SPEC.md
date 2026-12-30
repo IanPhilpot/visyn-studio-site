@@ -22,7 +22,20 @@ via GitHub Pages from `main` at the repo root. The `CNAME` file must stay.
 | `founding-5.html` | `/founding-5` | **no** (`noindex`) | The Founding 5 offer. Off the homepage since Dec 22, 2026; not linked from any menu, the sitemap or `llms.txt`. Share the link directly with founder-led brands |
 | `404.html` | — | no | Not-found. Root-relative asset paths so it renders at nested URLs |
 
-Nav, on every page: How It Works · Results (case study) · Pricing (`/#pricing`) · Tools · About.
+Nav, the same on every page (404 shows only the logo and the CTA). Each item is
+a plain label with a short line under it:
+
+| Label | Short line | Goes to |
+|---|---|---|
+| Services | TikTok, ads and email | `/services` |
+| Results | Boxed Joy: +650% sales | `/case-studies/boxed-joy-co` |
+| How it works | Three steps | `/#how-it-works` |
+| Pricing | Paid when you grow | `/#pricing` |
+| About | Meet the humans | `/about` |
+
+No drop-down until Services has pages of its own (Ian, Dec 30, 2026). Keep every
+nav link in the HTML, never added by script, so crawlers can follow it. The page
+you're on carries `aria-current="page"`.
 
 **Pricing message.** Pay-for-performance stays the headline ("We get paid when
 you grow"), with retainers for established brands. Never write "no retainer"
@@ -151,7 +164,7 @@ Homepage, in order:
 
 | Section | Background | Treatment |
 |---|---|---|
-| Nav | Eggshell | Moss Deep links; CTA button Moss |
+| Nav | Eggshell | Amethyst labels in Jost 700, short lines in Lora at 70% Amethyst, a prism strip under the hovered or current item; CTA button Moss. On phones it opens as a full Amethyst sheet with a Lime Cream CTA |
 | Hero `#top` | Amethyst | Near White; primary CTA Lime Cream. Prism V on the right (behind the copy at 30% on phones); four spotlights in prism colours sweep up from the bottom edge. The pause button sits in the bottom-right corner |
 | The problem | Eggshell | Prose beside an illustrative chart (labelled “Illustration, not real data.”). The chart draws itself on first view; a two-button toggle switches lines |
 | The guide | Eggshell | “35+” in Moss, three promise chips. No founder names or photos |
@@ -211,9 +224,12 @@ Body copy is capped at `--measure` (68ch, under the ~75-character target) with
   the first column pinned via `position: sticky`. The raised Visyn card is
   positioned by the fixed column widths (`table-layout: fixed`, 25/27/24/24%);
   change those together.
-- The Tools tile is the target of every page's “Tools” nav link (`/#tools`).
-  `site.js` re-aligns page anchors while fonts swap in so the target clears
-  the sticky nav.
+- The nav's height is the `--nav-h` token (80px, 68px on phones). From 861px to
+  1279px the short lines are hidden and the labels stay. At 860px and below the
+  menu is a full-screen sheet with both, and Escape closes it.
+- The Tools tile keeps `id="tools"` for old links, though the nav no longer
+  points to it. `site.js` re-aligns page anchors while fonts swap in so the
+  target clears the sticky nav.
 - Mobile sticky bottom CTA appears once the hero has scrolled out of view and
   hides while `#closing-cta` is on screen. Hidden entirely above 860px.
 
@@ -224,7 +240,7 @@ Body copy is capped at `--measure` (68ch, under the ~75-character target) with
 The homepage uses the case study's figures (4c), so the two pages always agree:
 monthly sales **+650%**, orders **+682%** and new customers **+771%**, monthly
 averages for Jul–Oct 2026 against Jan–Jun 2026, from Shopify analytics.
-Change them on both pages together.
+Change them on both pages together, and in the nav's Results line on every page.
 
 **Prism chart.** Beside the copy, 2026's monthly sales stand as cut-glass
 columns in the logo's colours: Amethyst before Visyn, Lime Cream and green

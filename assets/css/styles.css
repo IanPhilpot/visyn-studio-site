@@ -76,6 +76,8 @@
   --logo-w:       220px;
   --logo-w-small: 176px;
 
+  --nav-h: 80px;
+
   --container:     1160px;
   --container-pad: 1.5rem;
   --radius:        14px;
@@ -259,7 +261,10 @@ a { color: inherit; }
 .btn--large { font-size: var(--text-lg); padding: 1.05rem 2rem; }
 
 /* -------------------------------------------------------------
-   6. NAV — Eggshell background, Carbon links, Moss CTA
+   6. NAV — Eggshell background, Amethyst labels in Jost, each with
+   a short line in Lora, Moss CTA. The strip under the hovered or
+   current item is cut from the logo's prism colours. Phones get a
+   full Amethyst sheet (section 18).
    ------------------------------------------------------------- */
 .nav {
   position: sticky;
@@ -268,57 +273,115 @@ a { color: inherit; }
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: 0.9rem var(--container-pad);
+  height: var(--nav-h);
+  padding: 0 var(--container-pad);
   background: var(--eggshell);
   transition: box-shadow 160ms var(--ease);
 }
 .nav.scrolled { box-shadow: 0 2px 14px var(--amethyst-10); }
 
-.nav-logo { display: inline-flex; margin-right: auto; }
+.nav-logo { display: inline-flex; flex: none; margin-right: auto; }
 .nav-logo img { width: var(--logo-w); }
 
 .nav-links {
   display: flex;
-  align-items: center;
-  gap: var(--space-3);
+  align-self: stretch;
+  gap: 1.25rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
+.nav-links li { display: flex; }
 .nav-links a {
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  color: var(--moss-deep);
-  text-decoration: none;
-  padding: 0.35rem 0;
-  border-bottom: 2px solid transparent;
-  transition: border-color 160ms var(--ease), color 160ms var(--ease);
-}
-.nav-links a:hover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 2px;
   color: var(--amethyst);
-  border-bottom-color: var(--moss-deep);
+  text-decoration: none;
+  white-space: nowrap;
 }
+.nav-label {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.nav-note {
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--amethyst-70);
+  transition: color 160ms var(--ease);
+}
+.nav-links a:hover .nav-note,
+.nav-links a[aria-current] .nav-note { color: var(--moss-deep); }
 
-.nav-cta { padding: 0.6rem 1.15rem; }
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 0;
+  height: 6px;
+  background: linear-gradient(115deg,
+    var(--prism-green) 0 34%,
+    var(--prism-lime) 0 50%,
+    var(--prism-violet) 0 74%,
+    var(--prism-plum) 0);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 7px 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--ease);
+}
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after,
+.nav-links a[aria-current]::after { transform: scaleX(1); }
+
+.nav-cta { flex: none; padding: 0.6rem 1.15rem; }
 
 .nav-hamburger {
   display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 44px;
-  height: 44px;
-  padding: 0;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
   background: transparent;
-  border: 0;
+  border: 2px solid var(--amethyst);
+  border-radius: var(--radius-sm);
+  color: var(--amethyst);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
   cursor: pointer;
 }
-.nav-hamburger span {
-  display: block;
-  height: 2px;
-  width: 24px;
-  margin: 0 auto;
-  background: var(--carbon);
+/* Two bars that cross when the menu is open. */
+.nav-bars { display: grid; gap: 4px; width: 18px; }
+.nav-bars::before,
+.nav-bars::after {
+  content: "";
+  height: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 200ms var(--ease);
+}
+[aria-expanded="true"] > .nav-bars::before { transform: translateY(3.25px) rotate(45deg); }
+[aria-expanded="true"] > .nav-bars::after { transform: translateY(-3.25px) rotate(-45deg); }
+
+/* Not enough room for the short lines: keep the labels. Phones show both. */
+@media (min-width: 861px) and (max-width: 1279px) {
+  .nav-note { display: none; }
+}
+@media (min-width: 861px) and (max-width: 1000px) {
+  .nav { gap: var(--space-2); padding: 0 1.25rem; }
+  .nav-logo img { width: var(--logo-w-small); }
+  .nav-links { gap: 0.9rem; }
+  .nav-label { font-size: 1.0625rem; }
+  .nav-cta { padding-inline: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-links a::after, .nav-note, .nav-bars::before, .nav-bars::after { transition: none; }
 }
 
 /* -------------------------------------------------------------
@@ -779,7 +842,7 @@ a { color: inherit; }
 /* -------------------------------------------------------------
    10b. WHAT WE HANDLE + TOOLS — homepage bento
    The core service gets the biggest tile. Tools is the fifth tile
-   (id="tools" for the nav link). Icons sit on faceted badges in
+   (id="tools" for old links). Icons sit on faceted badges in
    the prism colours; hovering a tile turns the facets.
    ------------------------------------------------------------- */
 @property --facet-turn {
@@ -1424,29 +1487,56 @@ a { color: inherit; }
    18. RESPONSIVE
    ------------------------------------------------------------- */
 @media (max-width: 860px) {
-  :root { --space-6: 4rem; --space-7: 5rem; }
+  :root { --space-6: 4rem; --space-7: 5rem; --nav-h: 68px; }
 
-  .nav-hamburger { display: flex; order: 3; }
+  /* The menu opens as a full Amethyst sheet under the bar: large labels,
+     each with its short line, and the CTA pinned at the bottom. The sheet's
+     bottom border keeps the links clear of the CTA when they scroll. */
+  .nav-hamburger { display: flex; }
   .nav-links {
-    order: 4;
-    flex-basis: 100%;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-1);
+    position: fixed;
+    inset: var(--nav-h) 0 0;
     display: none;
-    padding-top: var(--space-2);
+    flex-direction: column;
+    gap: 0;
+    padding: var(--space-1) var(--container-pad) 0;
+    border-bottom: 92px solid var(--amethyst);
+    background: var(--amethyst);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .nav-links.is-open { display: flex; }
-  .nav { flex-wrap: wrap; }
-  /* CTA rides inside the menu on small screens — the hero CTA and the
-     sticky bottom bar cover the need while the menu is shut. */
+  .nav-links li { flex: none; border-bottom: 1px solid var(--near-white-20); }
+  .nav-links a { flex: 1; padding: 0.9rem 0; color: var(--near-white); white-space: normal; }
+  .nav-links a::after { bottom: -1px; left: 0; right: auto; width: 96px; }
+  .nav-label { font-size: 1.75rem; line-height: 1.15; }
+  .nav-note,
+  .nav-links a:hover .nav-note,
+  .nav-links a[aria-current] .nav-note { font-size: var(--text-sm); color: var(--near-white-75); }
+  .nav-links :focus-visible { outline-color: var(--lime-cream); }
+
+  /* The hero CTA and the sticky bottom bar cover the CTA while the menu
+     is shut. */
   .nav-cta {
-    order: 5;
-    flex-basis: 100%;
+    position: fixed;
+    right: var(--container-pad);
+    bottom: 22px;
+    left: var(--container-pad);
     display: none;
-    margin-bottom: var(--space-1);
   }
-  .nav-links.is-open ~ .nav-cta { display: inline-flex; }
+  .nav-links.is-open ~ .nav-cta {
+    display: inline-flex;
+    background: var(--lime-cream);
+    border-color: var(--lime-cream);
+    color: var(--amethyst);
+  }
+  .nav-links.is-open ~ .nav-cta:hover { background: var(--lime-cream-hover); border-color: var(--lime-cream-hover); }
+  .nav-links.is-open ~ .nav-cta:focus-visible { outline-color: var(--lime-cream); }
+  html:has(.nav-links.is-open) { overflow: hidden; }
+  html:has(.nav-links.is-open) .mobile-cta-bar { display: none; }
+
+  /* Sections have less padding here, so menu jumps stop short of the nav. */
+  #how-it-works, #pricing { scroll-margin-top: 2rem; }
 
   .how-steps,
   .handle-cards,
