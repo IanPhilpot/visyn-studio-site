@@ -41,7 +41,7 @@
     price = 4 + Math.floor(Math.random() * 3); leader = ""; left = LENGTH; sold = false; extensions = 0; nextBid = 0.9;
     box.classList.remove("is-sold");
     box.style.setProperty("--bag", LOTS[lot][1]);
-    $.lot.textContent = LOTS[lot][0]; label.textContent = LOTS[lot][2];
+    $.lot.textContent = LOTS[lot][0]; label.textContent = LOTS[lot][2]; label.style.fontSize = LOTS[lot][2].length > 4 ? "17px" : LOTS[lot][2] === "CHOC" ? "20px" : "";
     $.price.textContent = "$" + price; $.who.textContent = "Starting bid"; $.chat.textContent = "";
     clock(); button();
   }
