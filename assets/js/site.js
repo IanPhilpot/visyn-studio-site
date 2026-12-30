@@ -214,7 +214,7 @@ if (!REDUCED_MOTION && CAN_OBSERVE) document.documentElement.classList.add("moti
     const start = performance.now();
     const duration = 1400;
     (function frame(now) {
-      const p = Math.min(1, (now - start) / duration);
+      const p = Math.min(1, Math.max(0, (now - start) / duration));
       el.textContent = text(el, Math.round(target * (1 - Math.pow(1 - p, 3))));
       if (p < 1) requestAnimationFrame(frame);
     })(start);
