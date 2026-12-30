@@ -262,7 +262,26 @@ Kelly's sign-off.
 candy pouring out and piling up (`assets/js/live-hero.js`, styles in 18b).
 Pressing the phone throws more. The chat is made up and labelled
 "Illustration, not a real chat." The pink, orange, teal and violet candy
-colours are for this artwork only.
+colours are for this page's artwork only, never for the rest of the site.
+
+**Six problems, one at a time.** Below the hero the page is six full-width
+bands, each with one problem, its fix and one figure, and each dripping into
+the next so the page never looks finished early. Styles are in 18c and the
+behaviour is in `assets/js/case-study.js`. Each picture has a Before/After
+switch that plays once by itself. Then comes the candy year: sales by month as
+candy columns, filled by dragging a candy across 2026. Both work from the
+keyboard, and the page still shows everything without JavaScript.
+
+| # | Problem | Figure | Source |
+|---|---|---|---|
+| 1 | Fans kept missing her lives | +102% sales per text alert | Deck v2 |
+| 2 | Buyers couldn't tell how to order | Visits adding to cart 10.6% to 17.7% (+67%) | Shopify |
+| 3 | Her website didn't know she was live | Conversion +127% | Deck v2 |
+| 4 | Baskets were too small | Order value +38%, items +16% | Deck v2 |
+| 5 | Costs were eating her margins | Net sales per day +14% after the September 24 pricing | Deck v2; cost wording approved by Ian, Dec 30, 2026 |
+| 6 | Customers didn't come back often enough | Orders per customer 1.2 to 2.2 | Shopify, Mar-Jun vs Jul-Oct 2026 |
+
+Do not add a percentage for the cost increases or the margin.
 
 The homepage cards above use a different window (Jul+Aug vs May+Jun), and say
 so in their caption.
