@@ -70,18 +70,26 @@ if (!REDUCED_MOTION && CAN_OBSERVE) document.documentElement.classList.add("moti
   const navLinks = document.getElementById("nav-links");
   if (!hamburger || !navLinks) return;
 
-  hamburger.addEventListener("click", function () {
-    const open = navLinks.classList.toggle("is-open");
+  function setOpen(open) {
+    navLinks.classList.toggle("is-open", open);
     hamburger.setAttribute("aria-expanded", String(open));
     hamburger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  const isOpen = function () { return navLinks.classList.contains("is-open"); };
+
+  hamburger.addEventListener("click", function () { setOpen(!isOpen()); });
+  navLinks.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () { setOpen(false); });
   });
 
-  navLinks.querySelectorAll("a").forEach(function (a) {
-    a.addEventListener("click", function () {
-      navLinks.classList.remove("is-open");
-      hamburger.setAttribute("aria-expanded", "false");
-      hamburger.setAttribute("aria-label", "Open menu");
-    });
+  // Escape shuts it, and so does tabbing past the last link.
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !isOpen()) return;
+    setOpen(false);
+    hamburger.focus();
+  });
+  hamburger.parentElement.addEventListener("focusout", function (e) {
+    if (e.relatedTarget && !this.contains(e.relatedTarget)) setOpen(false);
   });
 })();
 
